@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GARAGE — автосервис</title>
+<style>
+:root{--bg:#101315;--panel:#191f22;--muted:#aab3b6;--text:#f4f6f5;--accent:#d8ff3e;--line:#30393d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;background:#101315ed;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:24px;font-weight:900;letter-spacing:2px}.logo span{color:var(--accent)}.links{display:flex;gap:26px;color:#d1d7d8;font-size:14px}.links a:hover{color:var(--accent)}
+.nav-tools{display:flex;align-items:center;gap:8px}
+.tool-btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid #526064;border-radius:5px;background:transparent;color:var(--text);font:700 12px Arial;cursor:pointer;white-space:nowrap}
+.tool-btn:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:900px){.nav{height:auto;min-height:76px;flex-wrap:wrap;padding:12px 0}.nav-tools{order:3;width:100%;justify-content:center}.nav-book{margin-left:auto}}
+@media(max-width:480px){.tool-btn{padding:8px 9px;font-size:11px}.nav-book{padding:10px 12px;font-size:12px}}
+.btn{display:inline-block;border:0;background:var(--accent);color:#11170b;padding:14px 20px;border-radius:5px;font-weight:800;cursor:pointer}.btn:hover{filter:brightness(.92)}.btn.secondary{background:transparent;border:1px solid #697579;color:var(--text)}
+.hero{padding:82px 0 70px;background:radial-gradient(ellipse at 80% 30%,#354026 0,transparent 38%),linear-gradient(120deg,#101315,#171d1e)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-3px;margin:18px 0}h1 em{color:var(--accent);font-style:normal}.hero p{color:var(--muted);max-width:550px;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.visual{min-height:300px;border:1px solid #4b5651;border-radius:16px;background:linear-gradient(145deg,#303b32,#151a1b 65%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.visual:before{content:"";position:absolute;width:270px;height:270px;border:30px solid #d8ff3e22;border-radius:50%;right:-30px;top:-80px}.car{font-size:130px;filter:grayscale(1);opacity:.85}.visual-label{position:absolute;bottom:20px;left:22px;color:#dce3dc;font-size:12px;letter-spacing:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}.stat{border-top:1px solid var(--line);padding-top:14px}.stat strong{display:block;font-size:24px}.stat span{font-size:12px;color:var(--muted)}
+section{padding:76px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}h2{font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px;margin:8px 0}.sub{color:var(--muted);max-width:520px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px}.card .num{color:var(--accent);font-weight:900;font-size:13px}.card h3{font-size:20px;margin:12px 0 6px}.card p{color:var(--muted);font-size:14px;margin:0}.price{display:block;margin-top:18px;font-weight:800}
+.forms{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.form-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px}.form-card h3{font-size:24px;margin:0 0 6px}.form-card>p{color:var(--muted);font-size:14px;margin:0 0 22px}
+label{display:block;font-size:13px;color:#dce2df;margin:14px 0 7px}input,select,textarea{width:100%;background:#101517;border:1px solid #3a4548;border-radius:5px;padding:13px;color:var(--text);font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}.form-card .btn{width:100%;margin-top:18px}
+.notice{font-size:12px;color:var(--muted);margin-top:12px}.result{display:none;margin-top:18px;padding:15px;border-radius:6px;background:#28321c;border:1px solid #52652c;color:#eaffc2;font-size:14px}.result strong{font-size:18px;display:block;margin:5px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{border-left:2px solid var(--accent);padding:8px 16px}.step b{display:block;margin-bottom:5px}.step span{color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:760px){.links{display:none}.hero-grid,.forms{grid-template-columns:1fr}.hero{padding-top:58px}.visual{min-height:220px}.cards{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.stats{gap:8px}.stat strong{font-size:20px}.form-card{padding:21px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#">GARAGE<span>.</span></a><nav class="links"><a href="#services">Услуги</a><a href="#booking">Запись</a><a href="#status">Статус ремонта</a><a href="#contacts">Контакты</a></nav><div class="nav-tools">
+<button class="tool-btn" id="langToggle" type="button" aria-label="Сменить язык">ҚАЗ</button>
+<a class="tool-btn" href="#contacts">Контакты</a>
+<a class="tool-btn location-btn" href="https://www.google.com/maps/search/?api=1&query=Алматы%2C+Казахстан" target="_blank" rel="noopener">Геолокация</a>
+</div><a class="btn nav-book" href="#booking">Записаться</a></div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Автосервис полного цикла</div><h1>Ваш автомобиль.<br><em>Наша забота.</em></h1><p>Диагностика, обслуживание и ремонт автомобиля — профессионально, честно и в удобное для вас время. Запишитесь онлайн и следите за статусом ремонта.</p><div class="actions"><a class="btn" href="#booking">Записаться на ремонт</a><a class="btn secondary" href="#status">Проверить статус</a></div><div class="stats"><div class="stat"><strong>10+</strong><span>лет опыта</span></div><div class="stat"><strong>3 500+</strong><span>довольных клиентов</span></div><div class="stat"><strong>12 мес.</strong><span>гарантия на работы*</span></div></div></div><div class="visual"><div class="car">🚘</div><div class="visual-label">ТЕХНИЧЕСКИЙ УХОД • РЕМОНТ • ДИАГНОСТИКА</div></div></div></section>
+<section id="services"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Что мы делаем</div><h2>Услуги автосервиса</h2></div><p class="sub">Подберём нужный вид ремонта и заранее согласуем объём работ.</p></div><div class="cards">
+<div class="card"><div class="num">01 / ДИАГНОСТИКА</div><h3>Компьютерная диагностика</h3><p>Проверка электронных систем, поиск ошибок и оценка технического состояния.</p><span class="price">от 5 000 ₸</span></div>
+<div class="card"><div class="num">02 / ДВИГАТЕЛЬ</div><h3>Ремонт двигателя</h3><p>Диагностика неисправностей, замена расходников и ремонт узлов двигателя.</p><span class="price">от 15 000 ₸</span></div>
+<div class="card"><div class="num">03 / ХОДОВАЯ</div><h3>Ремонт ходовой части</h3><p>Проверка подвески, рулевого управления и замена изношенных деталей.</p><span class="price">от 8 000 ₸</span></div>
+<div class="card"><div class="num">04 / ТОРМОЗА</div><h3>Тормозная система</h3><p>Осмотр тормозов, замена колодок и дисков, проверка тормозной жидкости.</p><span class="price">от 7 000 ₸</span></div>
+<div class="card"><div class="num">05 / МАСЛО</div><h3>Замена масла и фильтров</h3><p>Плановое техническое обслуживание с подбором подходящих материалов.</p><span class="price">от 4 000 ₸</span></div>
+<div class="card"><div class="num">06 / ЭЛЕКТРИКА</div><h3>Автоэлектрика</h3><p>Поиск и устранение неисправностей электропроводки и оборудования.</p><span class="price">от 6 000 ₸</span></div>
+</div></div></section>
+<section id="booking"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Онлайн-заявка</div><h2>Запись на ремонт</h2></div><p class="sub">Оставьте данные — администратор свяжется с вами для подтверждения времени.</p></div><div class="forms">
+<div class="form-card"><h3>Заполните форму</h3><p>Поля со звёздочкой обязательны.</p><form id="bookingForm">
+<label for="name">Ваше имя *</label><input id="name" required placeholder="Например, Алия">
+<label for="phone">Номер телефона *</label><input id="phone" required type="tel" placeholder="+7 700 000 00 00">
+<label for="carModel">Марка и модель автомобиля *</label><input id="carModel" required placeholder="Toyota Camry">
+<label for="service">Вид ремонта *</label><select id="service" required><option value="">Выберите услугу</option><option>Компьютерная диагностика</option><option>Ремонт двигателя</option><option>Ремонт ходовой части</option><option>Тормозная система</option><option>Замена масла и фильтров</option><option>Автоэлектрика</option><option>Другое</option></select>
+<label for="date">Желаемая дата *</label><input id="date" type="date" required>
+<label for="comment">Комментарий</label><textarea id="comment" rows="3" placeholder="Опишите проблему (необязательно)"></textarea>
+<button class="btn" type="submit">Отправить заявку</button><div class="notice">Отправляя форму, вы соглашаетесь на обработку указанных данных для связи по заявке.</div></form><div class="result" id="bookingResult"></div></div>
+<div class="form-card" id="status"><h3>Статус ремонта</h3><p>Введите номер заказа, который вы получили при оформлении заявки или в автосервисе.</p><form id="statusForm"><label for="orderNumber">Номер заказа</label><input id="orderNumber" required placeholder="Например, GR-123456"><button class="btn" type="submit">Проверить статус</button></form><div class="result" id="statusResult"></div><div class="notice">Для демонстрации сайта доступны тестовые номера: GR-1001, GR-1002 и GR-1003.</div></div>
+</div></div></section>
+<section><div class="wrap"><div class="eyebrow">Просто и понятно</div><h2>Как это работает</h2><div class="steps"><div class="step"><b>01. Оставьте заявку</b><span>Выберите услугу и удобную дату.</span></div><div class="step"><b>02. Подтвердите запись</b><span>Администратор свяжется с вами.</span></div><div class="step"><b>03. Привезите автомобиль</b><span>Мастер проведёт осмотр и согласует работы.</span></div><div class="step"><b>04. Следите за статусом</b><span>Проверяйте ход ремонта по номеру заказа.</span></div></div></div></section>
+</main>
+<footer id="contacts"><div class="wrap foot"><div><b class="logo">GARAGE<span>.</span></b><div>Надёжный уход за вашим автомобилем</div></div><div><b>Контакты</b><br>Телефон: <a href="tel:+77779260541">+7 777 926 05 41</a><br>Почта: <a href="mailto:malgazdaralbina@gmail.com">malgazdaralbina@gmail.com</a><br>Адрес: г. Алматы, Казахстан<br><a href="https://www.google.com/maps/search/?api=1&query=Алматы%2C+Казахстан" target="_blank" rel="noopener">Открыть геолокацию на карте ↗</a><br>Ежедневно: 09:00–20:00</div><div>© 2026 GARAGE. Учебный демонстрационный сайт.</div></div></footer>
+<script>
+const $ = id => document.getElementById(id);
+const today = new Date(); today.setMinutes(today.getMinutes()-today.getTimezoneOffset()); $('date').min = today.toISOString().slice(0,10);
+function getOrders(){try{return JSON.parse(localStorage.getItem('garageOrders')||'{}')}catch(e){return {}}}
+function saveOrders(o){localStorage.setItem('garageOrders',JSON.stringify(o))}
+$('bookingForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const id='GR-'+Math.floor(100000+Math.random()*900000);
+ const order={name:$('name').value.trim(),phone:$('phone').value.trim(),car:$('carModel').value.trim(),service:$('service').value,date:$('date').value,status:'Заявка принята'};
+ const orders=getOrders();orders[id]=order;saveOrders(orders);
+ $('bookingResult').style.display='block';
+ $('bookingResult').innerHTML='Ваша заявка создана!<strong>Номер заказа: '+id+'</strong>Сохраните номер, чтобы проверить статус. Это демонстрационная заявка в этом браузере.';
+ $('orderNumber').value=id;
+ $('bookingForm').reset();
+});
+const demo={
+ 'GR-1001':{car:'Toyota Camry',service:'Замена масла и фильтров',status:'Выполнен',detail:'Автомобиль готов к выдаче.'},
+ 'GR-1002':{car:'Hyundai Tucson',service:'Ремонт ходовой части',status:'В ремонте',detail:'Мастер выполняет согласованные работы.'},
+ 'GR-1003':{car:'Kia Rio',service:'Компьютерная диагностика',status:'Ожидает диагностики',detail:'Автомобиль ожидает осмотра мастером.'}
+};
+$('statusForm').addEventListener('submit',e=>{
+ e.preventDefault();const id=$('orderNumber').value.trim().toUpperCase();const saved=getOrders()[id];const item=saved||demo[id];const out=$('statusResult');out.style.display='block';
+ if(!item){out.textContent='Заказ не найден. Проверьте номер и попробуйте ещё раз.';return}
+ out.innerHTML='Заказ '+id+'<strong>'+item.status+'</strong>'+(item.car?'Автомобиль: '+item.car+'<br>':'')+(item.service?'Услуга: '+item.service+'<br>':'')+(item.date?'Дата заявки: '+item.date+'<br>':'')+(item.detail||'Мы сохранили вашу заявку. Для уточнения сроков свяжитесь с администратором.');
+});
+
+const languageButton = document.getElementById('langToggle');
+let currentLanguage = 'ru';
+const kkText = [
+  ['.links a:nth-child(1)','Қызметтер'],['.links a:nth-child(2)','Жазылу'],['.links a:nth-child(3)','Жөндеу мәртебесі'],['.links a:nth-child(4)','Байланыс'],
+  ['.nav-book','Жазылу'],['.location-btn','Геолокация'],
+  ['.hero .eyebrow','Толық қызмет көрсететін автосервис'],
+  ['.hero h1','Сіздің көлігіңіз.<br><em>Біздің қамқорлық.</em>'],
+  ['.hero p','Автокөлікті диагностикалау, қызмет көрсету және жөндеу — кәсіби, адал және сізге ыңғайлы уақытта. Онлайн жазылып, жөндеу мәртебесін бақылаңыз.'],
+  ['.actions .btn:first-child','Жөндеуге жазылу'],['.actions .btn:last-child','Мәртебені тексеру'],
+  ['#services .eyebrow','Біз не істейміз'],['#services h2','Автосервис қызметтері'],
+  ['#services .section-head .sub','Қажетті жөндеу түрін таңдап, жұмыстар көлемін алдын ала келісеміз.'],
+  ['#booking .eyebrow','Онлайн өтінім'],['#booking h2','Жөндеуге жазылу'],
+  ['#booking .section-head .sub','Деректеріңізді қалдырыңыз — әкімші уақытты растау үшін сізбен байланысады.'],
+  ['#booking .form-card:first-child h3','Форманы толтырыңыз'],
+  ['#booking .form-card:first-child > p','Жұлдызшамен белгіленген өрістер міндетті.'],
+  ['label[for="name"]','Атыңыз *'],['label[for="phone"]','Телефон нөмірі *'],
+  ['label[for="carModel"]','Көліктің маркасы мен моделі *'],['label[for="service"]','Жөндеу түрі *'],
+  ['label[for="date"]','Қалаған күн *'],['label[for="comment"]','Түсініктеме'],
+  ['#bookingForm button','Өтінімді жіберу'],['#status h3','Жөндеу мәртебесі'],
+  ['#status > p','Автосервисте алған тапсырыс нөмірін енгізіңіз.'],
+  ['label[for="orderNumber"]','Тапсырыс нөмірі'],['#statusForm button','Мәртебені тексеру'],
+  ['.steps + *',''],['footer .foot > div:nth-child(2) b','Байланыс'],
+  ['footer .foot > div:nth-child(2)','Байланыс<br>Телефон: <a href="tel:+77779260541">+7 777 926 05 41</a><br>Пошта: <a href="mailto:malgazdaralbina@gmail.com">malgazdaralbina@gmail.com</a><br>Мекенжай: Алматы қ., Қазақстан<br><a href="https://www.google.com/maps/search/?api=1&query=Алматы%2C+Қазақстан" target="_blank" rel="noopener">Картадан геолокацияны ашу ↗</a><br>Күн сайын: 09:00–20:00']
+];
+const ruText = [
+  ['.links a:nth-child(1)','Услуги'],['.links a:nth-child(2)','Запись'],['.links a:nth-child(3)','Статус ремонта'],['.links a:nth-child(4)','Контакты'],
+  ['.nav-book','Записаться'],['.location-btn','Геолокация'],
+  ['.hero .eyebrow','Автосервис полного цикла'],
+  ['.hero h1','Ваш автомобиль.<br><em>Наша забота.</em>'],
+  ['.hero p','Диагностика, обслуживание и ремонт автомобиля — профессионально, честно и в удобное для вас время. Запишитесь онлайн и следите за статусом ремонта.'],
+  ['.actions .btn:first-child','Записаться на ремонт'],['.actions .btn:last-child','Проверить статус'],
+  ['#services .eyebrow','Что мы делаем'],['#services h2','Услуги автосервиса'],
+  ['#services .section-head .sub','Подберём нужный вид ремонта и заранее согласуем объём работ.'],
+  ['#booking .eyebrow','Онлайн-заявка'],['#booking h2','Запись на ремонт'],
+  ['#booking .section-head .sub','Оставьте данные — администратор свяжется с вами для подтверждения времени.'],
+  ['#booking .form-card:first-child h3','Заполните форму'],
+  ['#booking .form-card:first-child > p','Поля со звёздочкой обязательны.'],
+  ['label[for="name"]','Ваше имя *'],['label[for="phone"]','Номер телефона *'],
+  ['label[for="carModel"]','Марка и модель автомобиля *'],['label[for="service"]','Вид ремонта *'],
+  ['label[for="date"]','Желаемая дата *'],['label[for="comment"]','Комментарий'],
+  ['#bookingForm button','Отправить заявку'],['#status h3','Статус ремонта'],
+  ['#status > p','Введите номер заказа, который вы получили при оформлении заявки или в автосервисе.'],
+  ['label[for="orderNumber"]','Номер заказа'],['#statusForm button','Проверить статус'],
+  ['footer .foot > div:nth-child(2)','Контакты<br>Телефон: <a href="tel:+77779260541">+7 777 926 05 41</a><br>Почта: <a href="mailto:malgazdaralbina@gmail.com">malgazdaralbina@gmail.com</a><br>Адрес: г. Алматы, Казахстан<br><a href="https://www.google.com/maps/search/?api=1&query=Алматы%2C+Казахстан" target="_blank" rel="noopener">Открыть геолокацию на карте ↗</a><br>Ежедневно: 09:00–20:00']
+];
+function applyLanguage(lang){
+ currentLanguage=lang;
+ const entries=lang==='kk'?kkText:ruText;
+ entries.forEach(([selector,value])=>{
+   const el=document.querySelector(selector);
+   if(el && value) el.innerHTML=value;
+ });
+ document.documentElement.lang=lang==='kk'?'kk':'ru';
+ languageButton.textContent=lang==='kk'?'РУС':'ҚАЗ';
+ languageButton.setAttribute('aria-label',lang==='kk'?'Switch to Russian':'Қазақ тіліне ауысу');
+}
+languageButton.addEventListener('click',()=>applyLanguage(currentLanguage==='ru'?'kk':'ru'));
+
+</script>
+</body></html>
